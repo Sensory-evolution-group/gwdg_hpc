@@ -1,0 +1,10 @@
+Bootstrap: docker
+From: node:20-slim
+
+%post
+    # Install OpenCode
+    npm install -g @opencode/cli
+    mkdir -p /workspace
+
+%runscript
+    exec opencode "$@"
