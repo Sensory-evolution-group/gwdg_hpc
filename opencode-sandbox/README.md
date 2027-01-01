@@ -163,12 +163,15 @@ The model names have to match SAIA's model list exactly. Models change over time
 ## 6. Use it
 
 ```bash
+module load apptainer/1.4.3    # needed every time you log in
 cd /path/to/your/project
 # make sure opencode.json is in here
 run-opencode
 ```
 
 Pick a SAIA model in OpenCode (`/models`) and go.
+
+Modules are not kept between logins, so you have to load apptainer again every new session. If you don't want to think about it, add `module load apptainer/1.4.3` to your `~/.bashrc`.
 
 ## Troubleshooting
 
