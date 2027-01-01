@@ -31,6 +31,10 @@ Bootstrap: docker
 From: node:20-slim
 
 %post
+    # Python + git, for scripts and skills the agent runs (e.g. record-keeping needs git)
+    apt-get update && apt-get install -y --no-install-recommends python3 git ca-certificates
+    rm -rf /var/lib/apt/lists/*
+
     # Install OpenCode
     npm install -g @opencode/cli
     mkdir -p /workspace
@@ -39,7 +43,16 @@ From: node:20-slim
     exec opencode "$@"
 ```
 
-It just takes a small Node.js image, installs OpenCode with npm, and makes `opencode` the thing that runs when you start the container.
+It takes a small Node.js image, adds Python and git, installs OpenCode with npm, and makes `opencode` the thing that runs when you start the container.
+
+Why Python and git: the base image has neither, and the agent can only use what's inside the container. Many skills/plugins ship helper scripts in Python, and some (like record-keeping) make git commits. `ca-certificates` is so git can talk to https remotes. Need something else (R, conda, ...)? Add it here and rebuild.
+
+Git inside the sandbox doesn't see your real `~/.gitconfig` (it uses the fake home), so tell it who you are once, or commits fail with "Please tell me who you are":
+
+```bash
+git config --file ~/opencode-home/.gitconfig user.name "Your Name"
+git config --file ~/opencode-home/.gitconfig user.email "you@example.org"
+```
 
 Note: `@opencode/cli` is the current package (2.x). If you see `opencode-ai` somewhere, that's the old 1.x package.
 

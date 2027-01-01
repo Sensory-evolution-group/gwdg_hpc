@@ -2,6 +2,10 @@ Bootstrap: docker
 From: node:20-slim
 
 %post
+    # Python + git, for scripts and skills the agent runs (e.g. record-keeping needs git)
+    apt-get update && apt-get install -y --no-install-recommends python3 git ca-certificates
+    rm -rf /var/lib/apt/lists/*
+
     # Install OpenCode
     npm install -g @opencode/cli
     mkdir -p /workspace
