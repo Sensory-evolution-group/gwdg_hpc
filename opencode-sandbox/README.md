@@ -47,13 +47,6 @@ It takes a small Node.js image, adds Python and git, installs OpenCode with npm,
 
 Why Python and git: the base image has neither, and the agent can only use what's inside the container. Many skills/plugins ship helper scripts in Python, and some (like record-keeping) make git commits. `ca-certificates` is so git can talk to https remotes. Need something else (R, conda, ...)? Add it here and rebuild.
 
-Git inside the sandbox doesn't see your real `~/.gitconfig` (it uses the fake home), so tell it who you are once, or commits fail with "Please tell me who you are":
-
-```bash
-git config --file ~/opencode-home/.gitconfig user.name "Your Name"
-git config --file ~/opencode-home/.gitconfig user.email "you@example.org"
-```
-
 Note: `@opencode/cli` is the current package (2.x). If you see `opencode-ai` somewhere, that's the old 1.x package.
 
 ## 2. Build it
@@ -90,6 +83,13 @@ What these do:
 - `--pwd /workspace` → start inside it
 
 If the OpenCode interface shows up, it works. It can't talk to any model yet, that's steps 4 and 5. Quit with `ctrl+c`.
+
+Git inside the sandbox doesn't see your real `~/.gitconfig` (it uses the fake home), so tell it who you are once (in your normal terminal, not inside OpenCode), or commits fail with "Please tell me who you are":
+
+```bash
+git config --file ~/opencode-home/.gitconfig user.name "Your Name"
+git config --file ~/opencode-home/.gitconfig user.email "you@example.org"
+```
 
 ## 4. API key + shortcut
 
